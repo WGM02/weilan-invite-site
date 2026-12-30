@@ -898,6 +898,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .stage.stage--bleed { top: 0; bottom: 0; }
 .poster { object-fit: contain; object-position: center; }
 .poster-frame.is-policy { width: 100% !important; height: 100% !important; border-radius: 0; }
+.poster-frame.is-plate { background: #170508; box-shadow: 0 calc(34 * var(--rpx)) calc(90 * var(--rpx)) rgba(0, 0, 0, .42), 0 calc(8 * var(--rpx)) calc(28 * var(--rpx)) rgba(0, 0, 0, .3), 0 0 0 calc(1 * var(--rpx)) rgba(255, 231, 190, .16); }
 .poster-frame { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .top-fade { left: 0; right: 0; margin: 0 auto; max-width: 480px; }
 .top-chrome { top: var(--chrome-top); left: calc(50% - min(50vw, 240px) + 24 * var(--rpx)); }
@@ -917,6 +918,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .invite-arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 999px 999px 4px 4px; }
 .invite-caption { margin-top: calc(9 * var(--rpx)); font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif; font-size: calc(16 * var(--rpx)); line-height: 1.4; letter-spacing: calc(4 * var(--rpx)); color: rgba(236, 207, 157, .72); white-space: nowrap; }
 .invite-credit { max-width: 100%; padding: 0 calc(10 * var(--rpx)); font-size: calc(17 * var(--rpx)); letter-spacing: 0; line-height: 1.5; color: rgba(255, 244, 226, .52); }
+.wx-share-thumb { position: absolute; left: 0; top: 0; width: 300px; height: 300px; object-fit: cover; z-index: -1; pointer-events: none; }
 @media (max-height: 790px) { .invite-art { display: none; } }
 .h5-toast {
   position: fixed; left: 50%; bottom: calc(var(--stage-bottom) + 62px); transform: translate(-50%, 12px);

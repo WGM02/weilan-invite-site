@@ -6,1124 +6,259 @@
   <meta name="format-detection" content="telephone=no, email=no, address=no">
   <meta name="theme-color" content="#22070a">
   <title>星得斯·1520 诚邀您共赴一场智利红酒之约</title>
-  <meta name="description" content="星得斯 · 1520 智利高端红酒邀请函">
+  <meta name="description" content="一封来自智利的邀请函，敬呈于您。星得斯 · 1520 智利高端红酒，来自智利，原瓶进口。">
+  <link rel="image_src" href="https://wgm02.github.io/weilan-invite-site/assets/share-cover.jpg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="星得斯·1520 诚邀您共赴一场智利红酒之约">
-  <meta property="og:description" content="星得斯 · 1520 智利高端红酒邀请函">
-  <meta property="og:image" content="https://weilan-invite.surge.sh/assets/share-cover.jpg">
-  <meta property="og:url" content="https://weilan-invite.surge.sh/">
-  <style>
-/* 全屏竖向翻页画册：页面本身不滚动，所有翻页由 swiper 处理 */
-html, body {
-  height: 100%;
-  overflow: hidden;
-  background-color: #0f1411;
-  color: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  font-size: calc(28 * var(--rpx));
-  line-height: 1.5;
-}
-
-view,
-text,
-image,
-swiper,
-swiper-item {
-  box-sizing: border-box;
-}
-
-.page {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #15110f;
-}
-
-/* ---------------- 全屏竖向翻页 ---------------- */
-
-.deck {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100vh;
-}
-
-.deck-item {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.slide {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background-color: #15110f;
-}
-
-/* 每页主题玻璃渐变背景（保证海报完整显示时，四周有呼应海报色调的氛围） */
-.slide-bg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  background: linear-gradient(165deg, #250709 0%, #641015 42%, #190506 100%);
-}
-
-.theme-wine .slide-bg {
-  background:
-    radial-gradient(circle at 18% 6%, rgba(255, 128, 92, 0.34) 0%, rgba(255, 128, 92, 0) 44%),
-    radial-gradient(circle at 86% 84%, rgba(196, 34, 48, 0.34) 0%, rgba(196, 34, 48, 0) 48%),
-    linear-gradient(165deg, #250709 0%, #641015 42%, #190506 100%);
-}
-
-.theme-ocean .slide-bg {
-  background:
-    radial-gradient(circle at 16% 6%, rgba(92, 158, 255, 0.36) 0%, rgba(92, 158, 255, 0) 44%),
-    radial-gradient(circle at 88% 86%, rgba(34, 92, 190, 0.36) 0%, rgba(34, 92, 190, 0) 48%),
-    linear-gradient(165deg, #07152c 0%, #12396f 44%, #040e20 100%);
-}
-
-.theme-amethyst .slide-bg {
-  background:
-    radial-gradient(circle at 16% 6%, rgba(198, 140, 255, 0.34) 0%, rgba(198, 140, 255, 0) 44%),
-    radial-gradient(circle at 88% 86%, rgba(118, 68, 200, 0.34) 0%, rgba(118, 68, 200, 0) 48%),
-    linear-gradient(165deg, #1a092f 0%, #442066 44%, #0f051d 100%);
-}
-
-.theme-amber .slide-bg {
-  background:
-    radial-gradient(circle at 16% 6%, rgba(255, 208, 124, 0.36) 0%, rgba(255, 208, 124, 0) 44%),
-    radial-gradient(circle at 88% 86%, rgba(190, 130, 48, 0.34) 0%, rgba(190, 130, 48, 0) 48%),
-    linear-gradient(165deg, #2a1a08 0%, #694919 44%, #180f05 100%);
-}
-
-.theme-pearl .slide-bg {
-  background:
-    radial-gradient(circle at 14% 6%, rgba(255, 234, 194, 0.44) 0%, rgba(255, 234, 194, 0) 42%),
-    radial-gradient(circle at 88% 88%, rgba(176, 196, 166, 0.32) 0%, rgba(176, 196, 166, 0) 46%),
-    linear-gradient(160deg, #3d382c 0%, #645d4a 42%, #292722 100%);
-}
-
-/* 玻璃光泽与四周暗角 */
-.slide-glass {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.03) 20%, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.06) 100%),
-    radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.34) 100%);
-}
-
-/* 海报展示区：完整显示整张海报（aspectFit），不同屏幕比例由主题背景补齐 */
-.stage {
-  position: absolute;
-  right: 0;
-  left: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  perspective: 900px;
-}
-
-.poster {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* ---------------- 海报玻璃卡片：圆角 + 亚克力质感 + 物理摇摆 ---------------- */
-
-.poster-frame {
-  position: relative;
-  width: 76%;
-  height: 76%;
-  border-radius: calc(40 * var(--rpx));
-  overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.04);
-  box-shadow:
-    0 calc(40 * var(--rpx)) calc(110 * var(--rpx)) rgba(0, 0, 0, 0.45),
-    0 calc(14 * var(--rpx)) calc(38 * var(--rpx)) rgba(0, 0, 0, 0.3),
-    inset 0 calc(2 * var(--rpx)) 0 rgba(255, 255, 255, 0.3),
-    inset 0 calc(-4 * var(--rpx)) calc(10 * var(--rpx)) rgba(255, 255, 255, 0.1);
-  transform-origin: 50% 50%;
-  animation: poster-sway 7.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-.poster-frame.is-gyro {
-  animation: none;
-}
-
-/* 福利政策页（最后一页）：原图直接铺满展示，不做圆角卡片、不叠玻璃、不摇摆，把密集表格的字放到最大 */
-.poster-frame.is-policy {
-  border-radius: 0;
-  background-color: transparent;
-  box-shadow: none;
-  overflow: visible;
-  animation: none;
-}
-
-.stage--bleed {
-  top: 0;
-  bottom: 0;
-}
-
-.slide.is-flipping .poster-frame {
-  animation-play-state: paused;
-}
-
-@keyframes poster-sway {
-  0%,
-  100% {
-    transform: rotateZ(-1.05deg) translateX(calc(-3 * var(--rpx)));
-  }
-  50% {
-    transform: rotateZ(1.1deg) translateX(calc(3 * var(--rpx)));
-  }
-}
-
-.poster-glass {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 16%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, 0.12) 100%),
-    linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 12%),
-    radial-gradient(ellipse at 18% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 36%);
-}
-
-.poster-glint {
-  position: absolute;
-  top: -70%;
-  left: -35%;
-  width: 170%;
-  height: 90%;
-  pointer-events: none;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0) 58%);
-  animation: glint-sweep 7.5s ease-in-out infinite;
-}
-
-@keyframes glint-sweep {
-  0%,
-  55% {
-    transform: translateX(-55%);
-  }
-  100% {
-    transform: translateX(55%);
-  }
-}
-
-.poster-edge {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border: calc(2 * var(--rpx)) solid rgba(255, 255, 255, 0.45);
-  border-radius: calc(40 * var(--rpx));
-  box-shadow: inset 0 calc(3 * var(--rpx)) 0 rgba(255, 255, 255, 0.38), inset 0 calc(-4 * var(--rpx)) 0 rgba(255, 255, 255, 0.16), inset 0 0 calc(24 * var(--rpx)) rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-}
-
-/* ---------------- 顶部压暗与毛玻璃胶囊 ---------------- */
-
-.top-fade {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 20;
-  height: calc(210 * var(--rpx));
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.22) 52%, rgba(0, 0, 0, 0) 100%);
-}
-
-.top-chrome {
-  position: fixed;
-  left: calc(24 * var(--rpx));
-  z-index: 40;
-  display: flex;
-  align-items: center;
-}
-
-.chrome-pill {
-  display: flex;
-  align-items: center;
-  height: calc(60 * var(--rpx));
-  padding: 0 calc(20 * var(--rpx));
-  border: calc(1 * var(--rpx)) solid rgba(255, 255, 255, 0.28);
-  border-radius: calc(999 * var(--rpx));
-  background: linear-gradient(135deg, rgba(48, 42, 38, 0.84) 0%, rgba(24, 22, 20, 0.68) 50%, rgba(40, 36, 32, 0.78) 100%);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-  box-shadow: 0 calc(8 * var(--rpx)) calc(24 * var(--rpx)) rgba(0, 0, 0, 0.2), inset 0 calc(1 * var(--rpx)) 0 rgba(255, 255, 255, 0.32);
-  color: #ffffff;
-  white-space: nowrap;
-}
-
-.chrome-pill--hover {
-  opacity: 0.72;
-  transform: scale(0.97);
-}
-
-.brand-pill {
-  margin-right: calc(10 * var(--rpx));
-  padding: 0 calc(20 * var(--rpx));
-}
-
-.brand-name {
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(28 * var(--rpx));
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: calc(3 * var(--rpx));
-  color: #ffffff;
-}
-
-.brand-en {
-  margin-left: calc(10 * var(--rpx));
-  padding-top: calc(2 * var(--rpx));
-  font-family: "Didot", "Bodoni 72", "Times New Roman", serif;
-  font-size: calc(19 * var(--rpx));
-  line-height: 1;
-  letter-spacing: calc(3 * var(--rpx));
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.page-pill {
-  justify-content: center;
-  min-width: calc(108 * var(--rpx));
-  margin-right: calc(10 * var(--rpx));
-  padding: 0 calc(14 * var(--rpx));
-  font-family: "Didot", "Bodoni 72", "Times New Roman", serif;
-}
-
-.page-now {
-  font-size: calc(27 * var(--rpx));
-  line-height: 1;
-  letter-spacing: calc(1 * var(--rpx));
-  color: #ffffff;
-}
-
-.page-sep {
-  margin: 0 calc(7 * var(--rpx));
-  font-size: calc(19 * var(--rpx));
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.42);
-}
-
-.page-total {
-  font-size: calc(21 * var(--rpx));
-  line-height: 1;
-  letter-spacing: calc(1 * var(--rpx));
-  color: rgba(255, 255, 255, 0.68);
-}
-
-.music-pill {
-  justify-content: center;
-  min-width: calc(140 * var(--rpx));
-  padding: 0 calc(18 * var(--rpx)) 0 calc(14 * var(--rpx));
-  transition: background-color 0.25s ease, opacity 0.15s ease, transform 0.15s ease;
-}
-
-.music-pill.is-playing {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: linear-gradient(135deg, rgba(116, 132, 100, 0.78) 0%, rgba(54, 66, 50, 0.76) 50%, rgba(88, 104, 78, 0.74) 100%);
-}
-
-.eq {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  width: calc(26 * var(--rpx));
-  height: calc(26 * var(--rpx));
-  margin-right: calc(12 * var(--rpx));
-}
-
-.eq-bar {
-  width: calc(4 * var(--rpx));
-  height: calc(8 * var(--rpx));
-  border-radius: calc(2 * var(--rpx));
-  background-color: #ffffff;
-  transition: height 0.25s ease;
-}
-
-.music-pill.is-playing .eq-bar {
-  animation: eq-bounce 0.95s ease-in-out infinite;
-}
-
-.music-pill.is-playing .eq-bar:nth-child(1) {
-  animation-delay: -0.35s;
-}
-
-.music-pill.is-playing .eq-bar:nth-child(2) {
-  animation-delay: -0.1s;
-}
-
-.music-pill.is-playing .eq-bar:nth-child(3) {
-  animation-delay: -0.55s;
-}
-
-@keyframes eq-bounce {
-  0%,
-  100% {
-    height: calc(8 * var(--rpx));
-  }
-  50% {
-    height: calc(24 * var(--rpx));
-  }
-}
-
-.music-label {
-  font-size: calc(21 * var(--rpx));
-  line-height: 1;
-  letter-spacing: calc(1.5 * var(--rpx));
-  color: rgba(255, 255, 255, 0.94);
-  white-space: nowrap;
-}
-
-/* 超窄屏（320px 左右）隐藏英文后缀，保证三个胶囊不与微信胶囊重叠 */
-@media (max-width: 350px) {
-  .brand-en {
-    display: none;
-  }
-
-  .brand-pill {
-    padding: 0 calc(18 * var(--rpx));
-  }
-}
-
-/* ---------------- 翻页时的玻璃渐变光带 ---------------- */
-
-.flip-veil {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 30;
-  opacity: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.2) 26%,
-    rgba(226, 238, 222, 0.2) 48%,
-    rgba(255, 255, 255, 0.12) 66%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: translateY(-100%);
-}
-
-.flip-veil.is-on {
-  animation: glass-wipe 0.72s cubic-bezier(0.25, 0.6, 0.3, 1) both;
-}
-
-@keyframes glass-wipe {
-  0% {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-  14% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-}
-
-/* ---------------- 第一页：向下滑动提示 ---------------- */
-
-.swipe-hint {
-  position: fixed;
-  left: 50%;
-  z-index: 36;
-  display: flex;
-  align-items: center;
-  height: calc(56 * var(--rpx));
-  padding: 0 calc(16 * var(--rpx)) 0 calc(26 * var(--rpx));
-  border: calc(1 * var(--rpx)) solid rgba(255, 255, 255, 0.22);
-  border-radius: calc(999 * var(--rpx));
-  background: rgba(18, 16, 14, 0.56);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 calc(8 * var(--rpx)) calc(24 * var(--rpx)) rgba(0, 0, 0, 0.2);
-  transform: translateX(-50%);
-}
-
-.swipe-text {
-  font-size: calc(21 * var(--rpx));
-  line-height: 1;
-  letter-spacing: calc(3 * var(--rpx));
-  color: rgba(255, 255, 255, 0.9);
-  white-space: nowrap;
-}
-
-.swipe-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(34 * var(--rpx));
-  height: calc(34 * var(--rpx));
-  margin-left: calc(12 * var(--rpx));
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  animation: arrow-float 1.6s ease-in-out infinite;
-}
-
-.swipe-chevron {
-  width: calc(10 * var(--rpx));
-  height: calc(10 * var(--rpx));
-  margin-top: calc(-5 * var(--rpx));
-  border-right: calc(3 * var(--rpx)) solid rgba(255, 255, 255, 0.92);
-  border-bottom: calc(3 * var(--rpx)) solid rgba(255, 255, 255, 0.92);
-  transform: rotate(45deg);
-}
-
-@keyframes arrow-float {
-  0%,
-  100% {
-    transform: translateY(calc(-3 * var(--rpx)));
-  }
-  50% {
-    transform: translateY(calc(4 * var(--rpx)));
-  }
-}
-
-/* ---------------- 邀请函封面 ---------------- */
-
-.cover {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 38;
-  overflow: hidden;
-  background-color: #22070a;
-  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
-}
-
-.cover.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: scale(1.035);
-}
-
-.cover-bg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background:
-    radial-gradient(circle at 16% 6%, rgba(230, 185, 115, 0.36) 0%, rgba(230, 185, 115, 0) 42%),
-    radial-gradient(circle at 86% 88%, rgba(196, 40, 48, 0.42) 0%, rgba(196, 40, 48, 0) 50%),
-    linear-gradient(160deg, #2c080b 0%, #641016 46%, #3e0a0e 78%, #190406 100%);
-}
-
-.cover-glass {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 18%, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.05) 100%),
-    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.38) 100%);
-}
-
-.cover-arc {
-  position: absolute;
-  border: calc(1 * var(--rpx)) solid rgba(231, 196, 137, 0.16);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.cover-arc--a {
-  top: calc(-230 * var(--rpx));
-  right: calc(-270 * var(--rpx));
-  width: calc(780 * var(--rpx));
-  height: calc(780 * var(--rpx));
-  box-shadow: 0 0 0 calc(60 * var(--rpx)) rgba(231, 196, 137, 0.05), inset 0 0 0 calc(60 * var(--rpx)) rgba(231, 196, 137, 0.03);
-}
-
-.cover-arc--b {
-  bottom: calc(-270 * var(--rpx));
-  left: calc(-250 * var(--rpx));
-  width: calc(700 * var(--rpx));
-  height: calc(700 * var(--rpx));
-  border-color: rgba(231, 196, 137, 0.12);
-  box-shadow: 0 0 0 calc(56 * var(--rpx)) rgba(231, 196, 137, 0.04);
-}
-
-.cover-dust {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 236, 200, 0.88) 0%, rgba(255, 236, 200, 0) 70%);
-}
-
-.dust-1 {
-  top: 22%;
-  left: 12%;
-  width: calc(14 * var(--rpx));
-  height: calc(14 * var(--rpx));
-  opacity: 0.66;
-}
-
-.dust-2 {
-  top: 16%;
-  right: 16%;
-  width: calc(10 * var(--rpx));
-  height: calc(10 * var(--rpx));
-  opacity: 0.6;
-}
-
-.dust-3 {
-  top: 58%;
-  right: 10%;
-  width: calc(12 * var(--rpx));
-  height: calc(12 * var(--rpx));
-  opacity: 0.5;
-}
-
-.dust-4 {
-  bottom: 26%;
-  left: 10%;
-  width: calc(10 * var(--rpx));
-  height: calc(10 * var(--rpx));
-  opacity: 0.55;
-}
-
-.invite-frame {
-  position: absolute;
-  right: calc(36 * var(--rpx));
-  left: calc(36 * var(--rpx));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: calc(1 * var(--rpx)) solid rgba(230, 196, 138, 0.56);
-  border-radius: calc(10 * var(--rpx));
-  background: linear-gradient(160deg, rgba(64, 12, 16, 0.42) 0%, rgba(34, 7, 10, 0.22) 46%, rgba(22, 5, 7, 0.42) 100%);
-  box-shadow: 0 calc(24 * var(--rpx)) calc(60 * var(--rpx)) rgba(0, 0, 0, 0.3), inset 0 0 calc(80 * var(--rpx)) rgba(0, 0, 0, 0.3);
-}
-
-.invite-frame::before {
-  content: "";
-  position: absolute;
-  top: calc(14 * var(--rpx));
-  right: calc(14 * var(--rpx));
-  bottom: calc(14 * var(--rpx));
-  left: calc(14 * var(--rpx));
-  z-index: 1;
-  border: calc(1 * var(--rpx)) solid rgba(230, 196, 138, 0.24);
-  border-radius: calc(4 * var(--rpx));
-  pointer-events: none;
-}
-
-.invite-watermark {
-  position: absolute;
-  top: 33%;
-  left: 50%;
-  z-index: 0;
-  font-family: "Didot", "Bodoni 72", "Times New Roman", serif;
-  font-size: calc(300 * var(--rpx));
-  line-height: 1;
-  letter-spacing: calc(10 * var(--rpx));
-  color: rgba(242, 219, 180, 0.055);
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-}
-
-.invite-inner {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  padding: calc(48 * var(--rpx)) calc(44 * var(--rpx)) calc(48 * var(--rpx));
-}
-
-.invite-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.invite-kicker {
-  font-family: "Optima", "Avenir Next", "Helvetica Neue", sans-serif;
-  font-size: calc(20 * var(--rpx));
-  line-height: 1.2;
-  letter-spacing: calc(8 * var(--rpx));
-  color: #d9b378;
-  text-align: center;
-}
-
-.invite-title-cn {
-  margin-top: calc(18 * var(--rpx));
-  padding-left: calc(14 * var(--rpx));
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(76 * var(--rpx));
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: calc(14 * var(--rpx));
-  color: #f0d5a4;
-  text-align: center;
-  text-shadow: 0 calc(8 * var(--rpx)) calc(28 * var(--rpx)) rgba(0, 0, 0, 0.4);
-}
-
-.invite-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: calc(24 * var(--rpx));
-}
-
-.orn-line {
-  width: calc(112 * var(--rpx));
-  height: calc(1 * var(--rpx));
-  background: rgba(230, 196, 138, 0.55);
-}
-
-.orn-diamond {
-  width: calc(13 * var(--rpx));
-  height: calc(13 * var(--rpx));
-  margin: 0 calc(18 * var(--rpx));
-  background: #e8c68f;
-  box-shadow: 0 0 calc(18 * var(--rpx)) rgba(232, 198, 143, 0.45);
-  transform: rotate(45deg);
-}
-
-.invite-headline {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: calc(34 * var(--rpx));
-}
-
-.invite-headline-line {
-  display: block;
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(48 * var(--rpx));
-  font-weight: 600;
-  line-height: 1.56;
-  letter-spacing: calc(4 * var(--rpx));
-  color: #fff4e2;
-  text-align: center;
-  text-shadow: 0 calc(6 * var(--rpx)) calc(24 * var(--rpx)) rgba(0, 0, 0, 0.34);
-}
-
-.invite-sub {
-  margin-top: calc(28 * var(--rpx));
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(24 * var(--rpx));
-  line-height: 1.5;
-  letter-spacing: calc(3 * var(--rpx));
-  color: #e8c791;
-  text-align: center;
-}
-
-.invite-desc {
-  margin-top: calc(12 * var(--rpx));
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(21 * var(--rpx));
-  line-height: 1.5;
-  letter-spacing: calc(3 * var(--rpx));
-  color: rgba(255, 244, 226, 0.58);
-  text-align: center;
-}
-
-.invite-credit {
-  margin-top: calc(16 * var(--rpx));
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(19 * var(--rpx));
-  line-height: 1.5;
-  letter-spacing: calc(1 * var(--rpx));
-  color: rgba(255, 244, 226, 0.45);
-  text-align: center;
-}
-
-.invite-details {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  margin-top: calc(26 * var(--rpx));
-  padding-top: calc(24 * var(--rpx));
-  border-top: calc(1 * var(--rpx)) solid rgba(230, 196, 138, 0.26);
-}
-
-.invite-detail {
-  font-size: calc(23 * var(--rpx));
-  line-height: 1.9;
-  letter-spacing: calc(1.5 * var(--rpx));
-  color: rgba(255, 244, 226, 0.86);
-  text-align: center;
-}
-
-.invite-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  margin-top: auto;
-  padding-top: calc(30 * var(--rpx));
-}
-
-.invite-sign {
-  margin-bottom: calc(24 * var(--rpx));
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(21 * var(--rpx));
-  line-height: 1.5;
-  letter-spacing: calc(3 * var(--rpx));
-  color: rgba(244, 214, 170, 0.72);
-  text-align: center;
-}
-
-.invite-open {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: calc(420 * var(--rpx));
-  height: calc(96 * var(--rpx));
-  padding: 0 calc(34 * var(--rpx)) 0 calc(52 * var(--rpx));
-  border-radius: calc(999 * var(--rpx));
-  background: linear-gradient(135deg, #d8b274 0%, #f4ddb4 36%, #e3bf86 62%, #c79a58 100%);
-  box-shadow: 0 calc(16 * var(--rpx)) calc(40 * var(--rpx)) rgba(0, 0, 0, 0.34), inset 0 calc(2 * var(--rpx)) 0 rgba(255, 255, 255, 0.45);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.invite-open--hover {
-  opacity: 0.82;
-  transform: scale(0.97);
-}
-
-.invite-open-text {
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(29 * var(--rpx));
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: calc(6 * var(--rpx));
-  color: #4a1214;
-}
-
-.invite-open-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(40 * var(--rpx));
-  height: calc(40 * var(--rpx));
-  margin-left: calc(12 * var(--rpx));
-  border-radius: 50%;
-  background: rgba(74, 18, 20, 0.12);
-}
-
-.invite-open-chevron {
-  width: calc(11 * var(--rpx));
-  height: calc(11 * var(--rpx));
-  margin-left: calc(-4 * var(--rpx));
-  border-top: calc(3 * var(--rpx)) solid #4a1214;
-  border-right: calc(3 * var(--rpx)) solid #4a1214;
-  transform: rotate(45deg);
-}
-
-.invite-share {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(330 * var(--rpx));
-  height: calc(76 * var(--rpx));
-  margin: calc(22 * var(--rpx)) 0 0;
-  padding: 0;
-  overflow: visible;
-  border: calc(1 * var(--rpx)) solid rgba(240, 219, 184, 0.46);
-  border-radius: calc(999 * var(--rpx));
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 calc(1 * var(--rpx)) 0 rgba(255, 255, 255, 0.18);
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: calc(23 * var(--rpx));
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: calc(4 * var(--rpx));
-  color: #f2ddba;
-}
-
-.invite-share::after {
-  border: none;
-}
-
-.invite-share--hover {
-  background: rgba(255, 255, 255, 0.12);
-  opacity: 0.75;
-}
-
-
-/* ================= H5 适配层（自动追加） ================= */
-:root {
-  --rpx: calc(min(100vw, 480px) * 0.0013333333333333333);
-  --chrome-top: calc(env(safe-area-inset-top, 0px) + 10px);
-  --chrome-h: max(30px, calc(60 * var(--rpx)));
-  --stage-top: calc(var(--chrome-top) + var(--chrome-h) + 8px);
-  --stage-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
-  --hint-bottom: calc(var(--stage-bottom) + 10px);
-}
-*, *::before, *::after { box-sizing: border-box; }
-* { -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: #0f1411; }
-body { position: fixed; inset: 0; }
-img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
-button { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
-.h5-hidden { display: none !important; }
-.page { width: 100%; height: 100vh; height: 100dvh; }
-.deck {
-  position: fixed; top: 0; left: 0; right: 0; width: 100%; max-width: 480px;
-  height: 100vh; height: 100dvh; margin: 0 auto; overflow-x: hidden; overflow-y: auto;
-  -webkit-overflow-scrolling: touch; scroll-snap-type: y mandatory; scroll-behavior: auto;
-  overscroll-behavior: contain; scrollbar-width: none;
-}
-.deck::-webkit-scrollbar { display: none; width: 0; height: 0; }
-.deck-item { width: 100%; height: 100vh; height: 100dvh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-.slide { width: 100%; height: 100%; }
-.stage { top: var(--stage-top); bottom: var(--stage-bottom); }
-.stage.stage--bleed { top: 0; bottom: 0; }
-.poster { object-fit: contain; object-position: center; }
-.poster-frame.is-policy { width: 100% !important; height: 100% !important; border-radius: 0; }
-.poster-frame { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.top-fade { left: 0; right: 0; margin: 0 auto; max-width: 480px; }
-.top-chrome { top: var(--chrome-top); left: calc(50% - min(50vw, 240px) + 24 * var(--rpx)); }
-.chrome-pill { height: var(--chrome-h); cursor: pointer; border: calc(1 * var(--rpx)) solid rgba(255, 255, 255, 0.28); }
-.chrome-pill:active { opacity: 0.72; transform: scale(0.97); }
-.eq-bar { display: block; }
-.flip-veil { left: 0; right: 0; margin: 0 auto; max-width: 480px; }
-.swipe-hint { bottom: var(--hint-bottom); }
-.cover { left: 0; right: 0; margin: 0 auto; max-width: 480px; }
-.invite-frame { top: var(--stage-top); bottom: var(--stage-bottom); }
-.invite-open { cursor: pointer; user-select: none; -webkit-user-select: none; }
-.invite-open:active { opacity: 0.82; transform: scale(0.97); }
-.invite-share { cursor: pointer; }
-.invite-share:active { background: rgba(255, 255, 255, 0.12); opacity: 0.75; }
-.invite-art { display: flex; flex: 0 1 auto; flex-direction: column; align-items: center; min-height: 0; margin-top: calc(22 * var(--rpx)); }
-.invite-arch { width: clamp(92px, 28vw, 126px); height: clamp(132px, 24vh, 215px); padding: 3px; border-radius: 999px 999px 5px 5px; background: linear-gradient(180deg, #f6e2b7 0%, #b88a4f 42%, #ecd1a0 74%, #8a5c2c 100%); box-shadow: 0 18px 36px rgba(0, 0, 0, .42), 0 0 30px rgba(255, 174, 96, .14); }
-.invite-arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 999px 999px 4px 4px; }
-.invite-caption { margin-top: calc(9 * var(--rpx)); font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif; font-size: calc(16 * var(--rpx)); line-height: 1.4; letter-spacing: calc(4 * var(--rpx)); color: rgba(236, 207, 157, .72); white-space: nowrap; }
-.invite-credit { max-width: 100%; padding: 0 calc(10 * var(--rpx)); font-size: calc(17 * var(--rpx)); letter-spacing: 0; line-height: 1.5; color: rgba(255, 244, 226, .52); }
-@media (max-height: 790px) { .invite-art { display: none; } }
-.h5-toast {
-  position: fixed; left: 50%; bottom: calc(var(--stage-bottom) + 62px); transform: translate(-50%, 12px);
-  z-index: 60; max-width: 78vw; padding: calc(18 * var(--rpx)) calc(30 * var(--rpx)); border-radius: calc(999 * var(--rpx));
-  background: rgba(20, 16, 14, 0.88); border: calc(1 * var(--rpx)) solid rgba(255, 255, 255, 0.22);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff4e2;
-  font-size: calc(24 * var(--rpx)); line-height: 1.4; letter-spacing: calc(1 * var(--rpx)); text-align: center;
-  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap;
-}
-.h5-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
-
-  </style>
+  <meta property="og:description" content="一封来自智利的邀请函，敬呈于您。星得斯 · 1520 智利高端红酒，来自智利，原瓶进口。">
+  <meta property="og:image" content="https://wgm02.github.io/weilan-invite-site/assets/share-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="960">
+  <meta property="og:url" content="https://wgm02.github.io/weilan-invite-site/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wgm02.github.io/weilan-invite-site/assets/share-cover.jpg">
+  <link rel="stylesheet" href="style.css?v=20261231">
 </head>
 <body>
+  <img class="wx-share-thumb" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/share-cover.jpg" alt="" aria-hidden="true">
   <div class="page" id="page">
     <div class="deck" id="deck" aria-label="星得斯 1520 产品画册">
 
       <div class="deck-item" data-index="0">
-        <section class="slide theme-pearl" aria-label="星得斯 1520 系列">
+        <section class="slide theme-wine" aria-label="星得斯 · 1520 邀请函">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="0" data-id="cover">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/01.jpg" alt="星得斯 1520 系列" draggable="false" decoding="async">
-              <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
+            <div class="poster-frame is-plate" data-index="0" data-id="invite-hero">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/plates/invite-card-hero.jpg" alt="星得斯 · 1520 邀请函" draggable="false" decoding="async">
+              
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="1">
-        <section class="slide theme-wine" aria-label="产品全家福">
+        <section class="slide theme-wine" aria-label="1520 系列">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="1" data-id="family">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/02.jpg" alt="产品全家福" draggable="false" decoding="async">
-              <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
+            <div class="poster-frame is-plate" data-index="1" data-id="plate-01">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/plates/plate-01-1520.jpg" alt="1520 系列" draggable="false" decoding="async">
+              
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="2">
-        <section class="slide theme-wine" aria-label="1520 园中园">
+        <section class="slide theme-pearl" aria-label="星得斯 1520 系列">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="2" data-id="garden-reserve">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/03.jpg" alt="1520 园中园" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="2" data-id="cover">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/01.jpg" alt="星得斯 1520 系列" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="3">
-        <section class="slide theme-wine" aria-label="1520(1)号黑皮诺庄园">
+        <section class="slide theme-wine" aria-label="产品全家福">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="3" data-id="pinot-noir-1">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/04.jpg" alt="1520(1)号黑皮诺庄园" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="3" data-id="family">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/02.jpg" alt="产品全家福" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="4">
-        <section class="slide theme-wine" aria-label="1520(3)号赤霞珠庄园">
+        <section class="slide theme-wine" aria-label="1520 园中园">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="4" data-id="cabernet-3">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/05.jpg" alt="1520(3)号赤霞珠庄园" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="4" data-id="garden-reserve">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/03.jpg" alt="1520 园中园" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="5">
-        <section class="slide theme-wine" aria-label="1520(5)号美乐庄园">
+        <section class="slide theme-wine" aria-label="1520(1)号黑皮诺庄园">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="5" data-id="merlot-5">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/06.jpg" alt="1520(5)号美乐庄园" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="5" data-id="pinot-noir-1">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/04.jpg" alt="1520(1)号黑皮诺庄园" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="6">
-        <section class="slide theme-wine" aria-label="1520(6)号霞多丽庄园">
+        <section class="slide theme-wine" aria-label="1520(3)号赤霞珠庄园">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="6" data-id="chardonnay-6">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/07.jpg" alt="1520(6)号霞多丽庄园" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="6" data-id="cabernet-3">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/05.jpg" alt="1520(3)号赤霞珠庄园" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="7">
-        <section class="slide theme-wine" aria-label="1520(7)号佳美娜庄园">
+        <section class="slide theme-wine" aria-label="1520(5)号美乐庄园">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="7" data-id="carmenere-7">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/08.jpg" alt="1520(7)号佳美娜庄园" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="7" data-id="merlot-5">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/06.jpg" alt="1520(5)号美乐庄园" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="8">
-        <section class="slide theme-wine" aria-label="1520(8号)庄园半干白葡萄酒">
+        <section class="slide theme-wine" aria-label="1520(6)号霞多丽庄园">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="8" data-id="white-8">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/09.jpg" alt="1520(8号)庄园半干白葡萄酒" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="8" data-id="chardonnay-6">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/07.jpg" alt="1520(6)号霞多丽庄园" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="9">
-        <section class="slide theme-ocean" aria-label="天鹰堡">
+        <section class="slide theme-wine" aria-label="1520(7)号佳美娜庄园">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="9" data-id="altair">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/10.jpg" alt="天鹰堡" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="9" data-id="carmenere-7">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/08.jpg" alt="1520(7)号佳美娜庄园" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="10">
-        <section class="slide theme-amethyst" aria-label="天鹰恒星">
+        <section class="slide theme-wine" aria-label="1520(8号)庄园半干白葡萄酒">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="10" data-id="sideral">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/11.jpg" alt="天鹰恒星" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="10" data-id="white-8">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/09.jpg" alt="1520(8号)庄园半干白葡萄酒" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="11">
-        <section class="slide theme-amber" aria-label="天鹰堡（品牌）">
+        <section class="slide theme-ocean" aria-label="天鹰堡">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="11" data-id="estelar">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/12.jpg" alt="天鹰堡（品牌）" draggable="false" decoding="async">
-              <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
+            <div class="poster-frame is-plate" data-index="11" data-id="plate-02">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/plates/plate-02-sidus.jpg" alt="天鹰堡" draggable="false" decoding="async">
+              
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="12">
-        <section class="slide theme-wine" aria-label="礼盒系列（一）">
+        <section class="slide theme-ocean" aria-label="天鹰堡">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="12" data-id="gift-set-1">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/13.jpg" alt="礼盒系列（一）" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="12" data-id="altair">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/10.jpg" alt="天鹰堡" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="13">
-        <section class="slide theme-wine" aria-label="礼盒系列（二）">
+        <section class="slide theme-amethyst" aria-label="天鹰恒星">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage">
-            <div class="poster-frame" data-index="13" data-id="gift-set-2">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/14.jpg" alt="礼盒系列（二）" draggable="false" decoding="async">
+            <div class="poster-frame" data-index="13" data-id="sideral">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/11.jpg" alt="天鹰恒星" draggable="false" decoding="async">
               <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
             </div>
           </div>
         </section>
       </div>
       <div class="deck-item" data-index="14">
+        <section class="slide theme-amber" aria-label="天鹰堡（品牌）">
+          <div class="slide-bg"></div>
+          <div class="slide-glass"></div>
+          <div class="stage">
+            <div class="poster-frame" data-index="14" data-id="estelar">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/12.jpg" alt="天鹰堡（品牌）" draggable="false" decoding="async">
+              <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="deck-item" data-index="15">
+        <section class="slide theme-amber" aria-label="以礼致意">
+          <div class="slide-bg"></div>
+          <div class="slide-glass"></div>
+          <div class="stage">
+            <div class="poster-frame is-plate" data-index="15" data-id="plate-03">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/plates/plate-03-gift.jpg" alt="以礼致意" draggable="false" decoding="async">
+              
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="deck-item" data-index="16">
+        <section class="slide theme-wine" aria-label="礼盒系列（一）">
+          <div class="slide-bg"></div>
+          <div class="slide-glass"></div>
+          <div class="stage">
+            <div class="poster-frame" data-index="16" data-id="gift-set-1">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/13.jpg" alt="礼盒系列（一）" draggable="false" decoding="async">
+              <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="deck-item" data-index="17">
+        <section class="slide theme-wine" aria-label="礼盒系列（二）">
+          <div class="slide-bg"></div>
+          <div class="slide-glass"></div>
+          <div class="stage">
+            <div class="poster-frame" data-index="17" data-id="gift-set-2">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/14.jpg" alt="礼盒系列（二）" draggable="false" decoding="async">
+              <div class="poster-glass" aria-hidden="true"></div><div class="poster-glint" aria-hidden="true"></div><div class="poster-edge" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="deck-item" data-index="18">
         <section class="slide theme-wine" aria-label="福利政策">
           <div class="slide-bg"></div>
           <div class="slide-glass"></div>
           <div class="stage stage--bleed">
-            <div class="poster-frame is-policy" data-index="14" data-id="policy">
-              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/posters/15.jpg" alt="福利政策" draggable="false" decoding="async">
+            <div class="poster-frame is-policy" data-index="18" data-id="policy">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/posters/15.jpg" alt="福利政策" draggable="false" decoding="async">
+              
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="deck-item" data-index="19">
+        <section class="slide theme-wine" aria-label="星得斯 · 1520 敬邀">
+          <div class="slide-bg"></div>
+          <div class="slide-glass"></div>
+          <div class="stage">
+            <div class="poster-frame is-plate" data-index="19" data-id="plate-04">
+              <img class="poster" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/plates/plate-04-closing.jpg" alt="星得斯 · 1520 敬邀" draggable="false" decoding="async">
               
             </div>
           </div>
@@ -1155,7 +290,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
             <div class="invite-desc">来自智利 · 原瓶进口</div>
             <div class="invite-credit">音乐：Kevin MacLeod — Gymnopédie No.1（CC BY 4.0）</div>
             <div class="invite-art" aria-hidden="true">
-              <div class="invite-arch"><img src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/cover-bottle.jpg" alt=""></div>
+              <div class="invite-arch"><img src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/cover-bottle.jpg" alt=""></div>
               <div class="invite-caption">1520 园中园 · 赤霞珠</div>
             </div>
           </div>
@@ -1181,7 +316,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
       <button class="chrome-pill page-pill h5-hidden" id="pagePill" type="button" aria-label="当前页码">
         <span class="page-now" id="pageNow">01</span>
         <span class="page-sep">/</span>
-        <span class="page-total">15</span>
+        <span class="page-total">20</span>
       </button>
       <button class="chrome-pill music-pill" id="musicPill" type="button" aria-label="播放背景音乐">
         <span class="eq" aria-hidden="true"><i class="eq-bar"></i><i class="eq-bar"></i><i class="eq-bar"></i></span>
@@ -1199,13 +334,13 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <div class="h5-toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <audio id="bgm" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite@main/assets/music/elegant-piano.m4a" loop preload="auto"></audio>
+  <audio id="bgm" src="https://cdn.jsdelivr.net/gh/WGM02/weilan-invite-site@main/assets/music/elegant-piano.m4a" loop preload="auto"></audio>
   <script>
-    window.__POSTERS__ = [{"id":"cover","name":"星得斯 1520 系列"},{"id":"family","name":"产品全家福"},{"id":"garden-reserve","name":"1520 园中园"},{"id":"pinot-noir-1","name":"1520(1)号黑皮诺庄园"},{"id":"cabernet-3","name":"1520(3)号赤霞珠庄园"},{"id":"merlot-5","name":"1520(5)号美乐庄园"},{"id":"chardonnay-6","name":"1520(6)号霞多丽庄园"},{"id":"carmenere-7","name":"1520(7)号佳美娜庄园"},{"id":"white-8","name":"1520(8号)庄园半干白葡萄酒"},{"id":"altair","name":"天鹰堡"},{"id":"sideral","name":"天鹰恒星"},{"id":"estelar","name":"天鹰堡（品牌）"},{"id":"gift-set-1","name":"礼盒系列（一）"},{"id":"gift-set-2","name":"礼盒系列（二）"},{"id":"policy","name":"福利政策"}];
+    window.__POSTERS__ = [{"id":"invite-hero","name":"星得斯 · 1520 邀请函"},{"id":"plate-01","name":"1520 系列"},{"id":"cover","name":"星得斯 1520 系列"},{"id":"family","name":"产品全家福"},{"id":"garden-reserve","name":"1520 园中园"},{"id":"pinot-noir-1","name":"1520(1)号黑皮诺庄园"},{"id":"cabernet-3","name":"1520(3)号赤霞珠庄园"},{"id":"merlot-5","name":"1520(5)号美乐庄园"},{"id":"chardonnay-6","name":"1520(6)号霞多丽庄园"},{"id":"carmenere-7","name":"1520(7)号佳美娜庄园"},{"id":"white-8","name":"1520(8号)庄园半干白葡萄酒"},{"id":"plate-02","name":"天鹰堡"},{"id":"altair","name":"天鹰堡"},{"id":"sideral","name":"天鹰恒星"},{"id":"estelar","name":"天鹰堡（品牌）"},{"id":"plate-03","name":"以礼致意"},{"id":"gift-set-1","name":"礼盒系列（一）"},{"id":"gift-set-2","name":"礼盒系列（二）"},{"id":"policy","name":"福利政策"},{"id":"plate-04","name":"星得斯 · 1520 敬邀"}];
     window.__SHARE__ = {"title":"星得斯·1520 诚邀您共赴一场智利红酒之约","desc":"星得斯 · 1520 智利高端红酒邀请函"};
     window.__MUSIC_VOLUME__ = 0.15;
     window.__MUSIC_AUTOPLAY__ = true;
-    window.__TOTAL__ = 15;
+    window.__TOTAL__ = 20;
   </script>
   <script>
 /* 星得斯 · 1520 邀请函 H5 —— 行为层（由小程序 pages/index/index 复刻） */
