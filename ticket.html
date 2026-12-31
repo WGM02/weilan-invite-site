@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
+  <meta name="theme-color" content="#170508">
+  <title>抽奖券 · 星酿同叙 共启新章</title>
+  <style>
+    @font-face { font-family: "WeilanSimSun"; src: url("assets/fonts/weilan-simsun.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #170508; color: #f4e3c2; }
+    body { font-family: "WeilanSimSun", "Songti SC", "STSong", "SimSun", serif; -webkit-text-size-adjust: 100%; }
+    .top {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(23, 5, 8, .96);
+      border-bottom: 1px solid rgba(240, 214, 160, .22);
+    }
+    .back { color: #f1d49b; text-decoration: none; font-size: 15px; line-height: 1.4; padding: 8px 2px; min-width: 88px; }
+    .title { color: #f7e7ca; font-size: 16px; letter-spacing: 2px; text-align: center; white-space: nowrap; }
+    .spacer { min-width: 88px; }
+    .wrap { max-width: 1042px; margin: 0 auto; padding: 14px 10px calc(26px + env(safe-area-inset-bottom)); }
+    .ticket-img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 14px 44px rgba(0, 0, 0, .58); }
+    .hint { text-align: center; color: rgba(244, 227, 194, .7); font-size: 13px; line-height: 1.7; padding: 12px 14px 0; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="back" href="#" onclick="if (history.length > 1) { history.back(); return false; } window.location.href = 'index.html'; return false;">‹ 返回邀请函</a>
+    <span class="title">抽奖券 · 奖项说明</span>
+    <span class="spacer" aria-hidden="true"></span>
+  </div>
+  <div class="wrap">
+    <img class="ticket-img" src="assets/event/raffle-ticket.jpg?v=20261239" alt="抽奖券正面与晚宴奖项说明">
+    <div class="hint">双指放大可查看奖项明细<br>抽奖券正面与晚宴奖项说明</div>
+  </div>
+</body>
+</html>

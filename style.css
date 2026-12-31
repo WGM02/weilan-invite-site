@@ -911,13 +911,25 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .invite-frame { top: var(--stage-top); bottom: var(--stage-bottom); }
 .invite-open { cursor: pointer; user-select: none; -webkit-user-select: none; }
 .invite-open:active { opacity: 0.82; transform: scale(0.97); }
-.invite-share { cursor: pointer; }
-.invite-share:active { background: rgba(255, 255, 255, 0.12); opacity: 0.75; }
 .invite-art { display: flex; flex: 0 1 auto; flex-direction: column; align-items: center; min-height: 0; margin-top: calc(22 * var(--rpx)); }
 .invite-arch { width: clamp(92px, 28vw, 126px); height: clamp(132px, 24vh, 215px); padding: 3px; border-radius: 999px 999px 5px 5px; background: linear-gradient(180deg, #f6e2b7 0%, #b88a4f 42%, #ecd1a0 74%, #8a5c2c 100%); box-shadow: 0 18px 36px rgba(0, 0, 0, .42), 0 0 30px rgba(255, 174, 96, .14); }
 .invite-arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 999px 999px 4px 4px; }
 .invite-caption { margin-top: calc(9 * var(--rpx)); font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif; font-size: calc(16 * var(--rpx)); line-height: 1.4; letter-spacing: calc(4 * var(--rpx)); color: rgba(236, 207, 157, .72); white-space: nowrap; }
 .invite-credit { max-width: 100%; padding: 0 calc(10 * var(--rpx)); font-size: calc(17 * var(--rpx)); letter-spacing: 0; line-height: 1.5; color: rgba(255, 244, 226, .52); }
+/* —— 与贺卡封面一致的字体、颜色与金箔光泽 —— */
+@font-face { font-family: "WeilanSimSun"; src: url("assets/fonts/weilan-simsun.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+.brand-name { font-family: "WeilanSimSun", "SimSun", "Songti SC", "STSong", serif; font-weight: 700; letter-spacing: calc(1.5 * var(--rpx)); background: linear-gradient(176deg, #fff8e6 0%, #f1d49b 26%, #d4a45f 46%, #b07d42 58%, #f4e0b6 78%, #d1a160 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.brand-en { font-family: "Georgia", "Times New Roman", serif; font-weight: 400; background: linear-gradient(176deg, #fff8e6 0%, #f1d49b 26%, #d4a45f 46%, #b07d42 58%, #f4e0b6 78%, #d1a160 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.invite-kicker { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--rpx)); font-family: "Georgia", "Times New Roman", serif; font-size: calc(17 * var(--rpx)); letter-spacing: calc(8 * var(--rpx)); padding-left: calc(8 * var(--rpx)); color: #d9b77c; }
+.invite-kicker::before, .invite-kicker::after { content: ""; width: calc(28 * var(--rpx)); height: 1px; background: linear-gradient(90deg, transparent, rgba(224, 186, 124, .8)); }
+.invite-kicker::after { background: linear-gradient(90deg, rgba(224, 186, 124, .8), transparent); }
+.invite-title-cn { font-family: "WeilanSimSun", "SimSun", "Songti SC", "STSong", serif; font-weight: 700; font-size: calc(82 * var(--rpx)); line-height: 1.12; letter-spacing: calc(16 * var(--rpx)); padding-left: calc(16 * var(--rpx)); color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(176deg, #fff8e6 0%, #f1d49b 26%, #d4a45f 46%, #b07d42 58%, #f4e0b6 78%, #d1a160 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 calc(2 * var(--rpx)) calc(3 * var(--rpx)) rgba(0, 0, 0, .5)); text-shadow: none; }
+.invite-headline-line { font-family: "WeilanSimSun", "SimSun", "Songti SC", "STSong", serif; font-weight: 700; color: #fbf0dd; text-shadow: 0 calc(1 * var(--rpx)) calc(2 * var(--rpx)) rgba(0, 0, 0, .45); }
+.invite-headline-line:last-child { color: #f0d396; font-size: calc(50 * var(--rpx)); letter-spacing: calc(6 * var(--rpx)); padding-left: calc(6 * var(--rpx)); }
+.invite-sub { font-family: "WeilanSimSun", "SimSun", "Songti SC", "STSong", serif; font-weight: 400; color: #e9cc99; letter-spacing: calc(4 * var(--rpx)); }
+.invite-desc { font-family: "KaiTi", "STKaiti", "Kaiti SC", serif; font-size: calc(22 * var(--rpx)); letter-spacing: calc(5 * var(--rpx)); color: rgba(242, 219, 180, .82); }
+.invite-caption { font-family: "WeilanSimSun", "SimSun", "Songti SC", "STSong", serif; color: #e7c893; letter-spacing: calc(4 * var(--rpx)); }
+.invite-credit, .invite-sign, .invite-detail, .invite-open-text { font-family: "WeilanSimSun", "SimSun", "Songti SC", "STSong", serif; }
 .wx-share-thumb { position: absolute; left: 0; top: 0; width: 300px; height: 300px; object-fit: cover; z-index: -1; pointer-events: none; }
 @media (max-height: 790px) { .invite-art { display: none; } }
 .h5-toast {
@@ -929,3 +941,12 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap;
 }
 .h5-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------------- 活动邀请函首屏 & 抽奖券尾页（v20261237） ---------------- */
+.poster-frame.is-event { background: #170508; }
+.poster-frame.is-ticket { background: #170508; border-radius: calc(26 * var(--rpx)); }
+.poster-frame.is-ticket .poster { border-radius: calc(26 * var(--rpx)); }
+.ticket-open { position: relative; display: block; width: 100%; height: 100%; text-decoration: none; color: inherit; }
+.stage.stage--ticket { flex-direction: column; gap: calc(22 * var(--rpx)); }
+.ticket-zoom-hint { display: inline-flex; align-items: center; justify-content: center; padding: calc(8 * var(--rpx)) calc(24 * var(--rpx)); border-radius: 999px; background: rgba(18, 2, 4, .58); border: calc(1 * var(--rpx)) solid rgba(240, 214, 160, .55); color: #f7e3b7; font-family: "WeilanSimSun", "Songti SC", "STSong", serif; font-size: calc(22 * var(--rpx)); letter-spacing: calc(1 * var(--rpx)); line-height: 1.5; text-decoration: none; white-space: nowrap; }
+.ticket-zoom-hint:active { opacity: .72; }

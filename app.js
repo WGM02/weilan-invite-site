@@ -4,7 +4,6 @@
 
   var POSTERS = window.__POSTERS__ || [];
   var TOTAL = POSTERS.length;
-  var SHARE = window.__SHARE__ || { title: document.title, desc: '' };
 
   var deck = document.getElementById('deck');
   var cover = document.getElementById('cover');
@@ -16,7 +15,6 @@
   var hint = document.getElementById('hint');
   var veil = document.getElementById('veil');
   var openBtn = document.getElementById('openBtn');
-  var shareBtn = document.getElementById('shareBtn');
   var toast = document.getElementById('toast');
   var audio = document.getElementById('bgm');
 
@@ -62,7 +60,8 @@
     var sw = rect.width;
     var sh = rect.height;
     if (!sw || !sh) { return; }
-    var scale = Math.min((sw * 0.86) / iw, (sh * 0.86) / ih);
+    var fitRatio = frame.classList.contains('is-ticket') ? 0.94 : 0.86;
+    var scale = Math.min((sw * fitRatio) / iw, (sh * fitRatio) / ih);
     var maxW = sw * 0.96;
     var maxH = sh * 0.96;
     if (iw * scale > maxW) { scale = maxW / iw; }
@@ -255,22 +254,17 @@
     });
   }
 
-  if (shareBtn) {
-    shareBtn.addEventListener('click', function (event) {
-      if (event) { event.stopPropagation(); }
-      var canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-      var inWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
-      if (canShare && !inWeChat) {
-        navigator.share({ title: SHARE.title, text: SHARE.desc, url: location.href }).catch(function () {});
-      } else if (canShare && inWeChat) {
-        navigator.share({ title: SHARE.title, text: SHARE.desc, url: location.href }).catch(function () {
-          showToast('点击右上角 ··· → 转发给朋友');
-        });
-      } else {
-        showToast('点击右上角 ··· → 转发给朋友');
+  /* ---------------- 微信内置浏览器：尽力隐藏底部工具栏与右上角菜单 ---------------- */
+  function hideWeChatChrome() {
+    try {
+      if (window.WeixinJSBridge && typeof window.WeixinJSBridge.call === 'function') {
+        window.WeixinJSBridge.call('hideToolbar');
+        window.WeixinJSBridge.call('hideOptionMenu');
       }
-    });
+    } catch (e) {}
   }
+  if (window.WeixinJSBridge) { hideWeChatChrome(); }
+  document.addEventListener('WeixinJSBridgeReady', hideWeChatChrome);
 
   /* ---------------- 启动 ---------------- */
   initAudio();
