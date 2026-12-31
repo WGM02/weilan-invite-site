@@ -83,6 +83,24 @@
     if (img.complete && img.naturalWidth) { layoutFrame(frame); }
   });
 
+  /* 仅在需要时加载当前页与相邻页的图片；首屏只加载第 1 页与封面酒瓶 */
+  function loadPosterAt(index) {
+    if (index < 0 || index >= frameEls.length) { return; }
+    var img = frameEls[index].querySelector('.poster');
+    if (!img) { return; }
+    var src = img.getAttribute('data-src');
+    if (src && !img.getAttribute('src')) {
+      img.setAttribute('src', src);
+      img.removeAttribute('data-src');
+    }
+  }
+
+  function ensureLoaded(index) {
+    loadPosterAt(index - 1);
+    loadPosterAt(index);
+    loadPosterAt(index + 1);
+  }
+
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     if (resizeTimer) { clearTimeout(resizeTimer); }
@@ -138,6 +156,7 @@
 
   function setSlide(index, withFlip) {
     var safe = Math.max(0, Math.min(TOTAL - 1, Number(index) || 0));
+    ensureLoaded(safe);
     if (safe === state.current) { return; }
     state.current = safe;
     updatePageUI();
@@ -153,6 +172,7 @@
       state.raf = false;
       var h = deck.clientHeight || 1;
       var idx = Math.round(deck.scrollTop / h);
+      ensureLoaded(Math.max(0, Math.min(TOTAL - 1, idx)));
       if (idx !== state.current) { setSlide(idx, true); }
     });
   }
@@ -210,6 +230,8 @@
   function openInvite() {
     if (!state.showCover) { return; }
     setCover(false);
+    ensureLoaded(0);
+    ensureLoaded(1);
     if (state.current !== 0) {
       state.current = 0;
       updatePageUI();
@@ -271,6 +293,7 @@
   setCover(true);          /* 初始：显示邀请函封面 */
   updatePageUI();
   layoutAll();
+  ensureLoaded(0);
   window.addEventListener('load', function () {
     layoutAll();
     if (window.__MUSIC_AUTOPLAY__ !== false) { tryPlay(); }
