@@ -111,9 +111,24 @@
         next++;
       }
       if (next >= frameEls.length) { prefetchTimer = null; return; }
-      loadPosterAt(next);
+      var img = frameEls[next].querySelector('.poster');
+      var index = next;
       next++;
-      prefetchTimer = setTimeout(tick, 110);
+      var settled = false;
+      function proceed() {
+        if (settled) { return; }
+        settled = true;
+        img.removeEventListener('load', proceed);
+        img.removeEventListener('error', proceed);
+        if (prefetchTimer) { clearTimeout(prefetchTimer); }
+        prefetchTimer = setTimeout(tick, 90);
+      }
+      img.addEventListener('load', proceed);
+      img.addEventListener('error', proceed);
+      loadPosterAt(index);
+      if (img.complete) { proceed(); return; }
+      /* 单张慢或失败不阻塞后续页面 */
+      prefetchTimer = setTimeout(proceed, 8000);
     }
     prefetchTimer = setTimeout(tick, 500);
   }
