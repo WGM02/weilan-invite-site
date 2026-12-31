@@ -101,6 +101,23 @@
     loadPosterAt(index + 1);
   }
 
+  /* 进入后按顺序在后台预取余下页面：先保证首屏轻量，再避免快速翻页时出现空白 */
+  var prefetchTimer = null;
+  function schedulePrefetchRest() {
+    if (prefetchTimer) { clearTimeout(prefetchTimer); }
+    var next = 0;
+    function tick() {
+      while (next < frameEls.length && frameEls[next].querySelector('.poster').getAttribute('src')) {
+        next++;
+      }
+      if (next >= frameEls.length) { prefetchTimer = null; return; }
+      loadPosterAt(next);
+      next++;
+      prefetchTimer = setTimeout(tick, 110);
+    }
+    prefetchTimer = setTimeout(tick, 500);
+  }
+
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     if (resizeTimer) { clearTimeout(resizeTimer); }
@@ -232,6 +249,7 @@
     setCover(false);
     ensureLoaded(0);
     ensureLoaded(1);
+    schedulePrefetchRest();
     if (state.current !== 0) {
       state.current = 0;
       updatePageUI();
