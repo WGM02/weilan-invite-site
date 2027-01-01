@@ -96,8 +96,41 @@
   }
 
   function ensureLoaded(index) {
+    loadPosterAt(index - 1);
     loadPosterAt(index);
     loadPosterAt(index + 1);
+  }
+
+  /* 进入后按顺序在后台预取余下页面：先保证首屏轻量，再避免快速翻页时出现空白 */
+  var prefetchTimer = null;
+  function schedulePrefetchRest() {
+    if (prefetchTimer) { clearTimeout(prefetchTimer); }
+    var next = 0;
+    function tick() {
+      while (next < frameEls.length && frameEls[next].querySelector('.poster').getAttribute('src')) {
+        next++;
+      }
+      if (next >= frameEls.length) { prefetchTimer = null; return; }
+      var img = frameEls[next].querySelector('.poster');
+      var index = next;
+      next++;
+      var settled = false;
+      function proceed() {
+        if (settled) { return; }
+        settled = true;
+        img.removeEventListener('load', proceed);
+        img.removeEventListener('error', proceed);
+        if (prefetchTimer) { clearTimeout(prefetchTimer); }
+        prefetchTimer = setTimeout(tick, 90);
+      }
+      img.addEventListener('load', proceed);
+      img.addEventListener('error', proceed);
+      loadPosterAt(index);
+      if (img.complete) { proceed(); return; }
+      /* 单张慢或失败不阻塞后续页面 */
+      prefetchTimer = setTimeout(proceed, 8000);
+    }
+    prefetchTimer = setTimeout(tick, 500);
   }
 
   var resizeTimer = null;
@@ -109,8 +142,30 @@
     setTimeout(layoutAll, 260);
   });
 
-  /* ---------------- 翻页轻量化：不再播放整屏光带与摇摆动画 ---------------- */
-  function playFlip() {}
+  /* ---------------- 翻页光带 / 摇摆暂停 ---------------- */
+  function playFlip(slideIndex) {
+    if (veil) {
+      veil.classList.remove('is-on');
+      /* 强制重排，保证动画可重播 */
+      void veil.offsetWidth;
+      veil.classList.add('is-on');
+      if (state.veilTimer) { clearTimeout(state.veilTimer); }
+      state.veilTimer = setTimeout(function () {
+        veil.classList.remove('is-on');
+        state.veilTimer = null;
+      }, 820);
+    }
+    var target = slideSections[slideIndex];
+    if (target) {
+      for (var i = 0; i < slideSections.length; i++) { slideSections[i].classList.remove('is-flipping'); }
+      target.classList.add('is-flipping');
+      if (state.flipTimer) { clearTimeout(state.flipTimer); }
+      state.flipTimer = setTimeout(function () {
+        target.classList.remove('is-flipping');
+        state.flipTimer = null;
+      }, 760);
+    }
+  }
 
   /* ---------------- 视图状态 ---------------- */
   function updateHint() {
@@ -209,6 +264,7 @@
     setCover(false);
     ensureLoaded(0);
     ensureLoaded(1);
+    schedulePrefetchRest();
     if (state.current !== 0) {
       state.current = 0;
       updatePageUI();
