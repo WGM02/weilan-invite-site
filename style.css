@@ -917,7 +917,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .invite-caption { margin-top: calc(9 * var(--rpx)); font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif; font-size: calc(16 * var(--rpx)); line-height: 1.4; letter-spacing: calc(4 * var(--rpx)); color: rgba(236, 207, 157, .72); white-space: nowrap; }
 .invite-credit { max-width: 100%; padding: 0 calc(10 * var(--rpx)); font-size: calc(17 * var(--rpx)); letter-spacing: 0; line-height: 1.5; color: rgba(255, 244, 226, .52); }
 /* —— 与贺卡封面一致的字体、颜色与金箔光泽 —— */
-@font-face { font-family: "WeilanSimSun"; src: url("assets/fonts/weilan-simsun.woff2?v=20261241") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "WeilanSimSun"; src: url("assets/fonts/weilan-simsun.woff2?v=20261246") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 .brand-name { font-family: "WeilanSimSun", "SimSun", "Songti SC", "STSong", serif; font-weight: 700; letter-spacing: calc(1.5 * var(--rpx)); background: linear-gradient(176deg, #fff8e6 0%, #f1d49b 26%, #d4a45f 46%, #b07d42 58%, #f4e0b6 78%, #d1a160 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .brand-en { font-family: "Georgia", "Times New Roman", serif; font-weight: 400; background: linear-gradient(176deg, #fff8e6 0%, #f1d49b 26%, #d4a45f 46%, #b07d42 58%, #f4e0b6 78%, #d1a160 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .invite-kicker { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--rpx)); font-family: "Georgia", "Times New Roman", serif; font-size: calc(17 * var(--rpx)); letter-spacing: calc(8 * var(--rpx)); padding-left: calc(8 * var(--rpx)); color: #d9b77c; }
@@ -950,3 +950,20 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .stage.stage--ticket { flex-direction: column; gap: calc(22 * var(--rpx)); }
 .ticket-zoom-hint { display: inline-flex; align-items: center; justify-content: center; padding: calc(8 * var(--rpx)) calc(24 * var(--rpx)); border-radius: 999px; background: rgba(18, 2, 4, .58); border: calc(1 * var(--rpx)) solid rgba(240, 214, 160, .55); color: #f7e3b7; font-family: "WeilanSimSun", "Songti SC", "STSong", serif; font-size: calc(22 * var(--rpx)); letter-spacing: calc(1 * var(--rpx)); line-height: 1.5; text-decoration: none; white-space: nowrap; }
 .ticket-zoom-hint:active { opacity: .72; }
+
+
+/* ===== 轻量化性能优化（2026-12）：去掉持续动画、高斯模糊与大范围阴影重绘 ===== */
+.poster-frame { animation: none !important; transform: none !important; will-change: auto !important; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30) !important; }
+.poster-frame.is-plate { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30), 0 0 0 1px rgba(255, 231, 190, 0.16) !important; }
+.poster-frame.is-policy { box-shadow: none !important; }
+.poster-glint, .poster-glass, .flip-veil { display: none !important; }
+.poster-edge { box-shadow: none !important; }
+.swipe-arrow, .eq-bar { animation: none !important; }
+.chrome-pill, .swipe-hint, .h5-toast { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.chrome-pill { background: rgba(26, 22, 20, 0.86) !important; }
+.swipe-hint { background: rgba(18, 16, 14, 0.72) !important; }
+.h5-toast { background: rgba(20, 16, 14, 0.94) !important; }
+.cover { transition: opacity 0.25s ease, visibility 0.25s ease !important; }
+.cover.is-hidden { transform: none !important; }
+.deck { scroll-snap-type: none !important; }
+.deck-item { scroll-snap-align: none !important; scroll-snap-stop: normal !important; }
