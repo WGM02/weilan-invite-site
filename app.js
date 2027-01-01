@@ -101,36 +101,16 @@
     loadPosterAt(index + 1);
   }
 
-  /* 进入后按顺序在后台预取余下页面：先保证首屏轻量，再避免快速翻页时出现空白 */
+  /* 开场后并行加载余下页面：避免单张图片慢/失败阻塞后续页面；翻页与动效逻辑不变 */
   var prefetchTimer = null;
   function schedulePrefetchRest() {
     if (prefetchTimer) { clearTimeout(prefetchTimer); }
-    var next = 0;
-    function tick() {
-      while (next < frameEls.length && frameEls[next].querySelector('.poster').getAttribute('src')) {
-        next++;
+    prefetchTimer = setTimeout(function () {
+      prefetchTimer = null;
+      for (var i = 0; i < frameEls.length; i++) {
+        loadPosterAt(i);
       }
-      if (next >= frameEls.length) { prefetchTimer = null; return; }
-      var img = frameEls[next].querySelector('.poster');
-      var index = next;
-      next++;
-      var settled = false;
-      function proceed() {
-        if (settled) { return; }
-        settled = true;
-        img.removeEventListener('load', proceed);
-        img.removeEventListener('error', proceed);
-        if (prefetchTimer) { clearTimeout(prefetchTimer); }
-        prefetchTimer = setTimeout(tick, 90);
-      }
-      img.addEventListener('load', proceed);
-      img.addEventListener('error', proceed);
-      loadPosterAt(index);
-      if (img.complete) { proceed(); return; }
-      /* 单张慢或失败不阻塞后续页面 */
-      prefetchTimer = setTimeout(proceed, 8000);
-    }
-    prefetchTimer = setTimeout(tick, 500);
+    }, 120);
   }
 
   var resizeTimer = null;
